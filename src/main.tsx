@@ -6,6 +6,10 @@ import { Toaster } from "@/components/ui/sonner"
 import { queryClient } from "@/lib/queryClient"
 import { AuthProvider } from "@/hooks/useAuth"
 import App from "@/App.tsx"
+import "@fontsource/manrope/400.css"
+import "@fontsource/manrope/500.css"
+import "@fontsource/manrope/600.css"
+import "@fontsource/manrope/700.css"
 import "@/index.css"
 
 createRoot(document.getElementById("root")!).render(

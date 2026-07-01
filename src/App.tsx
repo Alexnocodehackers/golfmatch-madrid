@@ -56,6 +56,22 @@ function App() {
         }
       />
       <Route
+        path="/mis-salidas"
+        element={
+          <RequireAuth>
+            <Placeholder title="Mis salidas" />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/chats"
+        element={
+          <RequireAuth>
+            <Placeholder title="Chats" />
+          </RequireAuth>
+        }
+      />
+      <Route
         path="/perfil"
         element={
           <RequireAuth>
