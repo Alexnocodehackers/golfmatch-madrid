@@ -11,7 +11,7 @@ export type OpenMatch = {
   handicap_max: number
   notes: string | null
   status: Enums<"match_status">
-  course: { id: string; name: string; zone: string | null } | null
+  course: { id: string; name: string; zone: string | null; holes: number } | null
   players_count: number
 }
 
@@ -32,7 +32,7 @@ export function useOpenMatches(filters: MatchFilters = {}) {
       let query = supabase
         .from("matches")
         .select(
-          "id, course_id, tee_datetime, total_slots, handicap_min, handicap_max, notes, status, course:courses(id, name, zone), players:match_players(count)",
+          "id, course_id, tee_datetime, total_slots, handicap_min, handicap_max, notes, status, course:courses(id, name, zone, holes), players:match_players(count)",
         )
         .eq("status", "open")
         .gte("tee_datetime", new Date().toISOString())

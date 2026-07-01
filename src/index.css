@@ -3,6 +3,59 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── Tipografía Morion (display serif) — autoalojada desde /public/fonts ── */
+@font-face {
+  font-family: "Morion";
+  src: url("/fonts/Morion_Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Morion";
+  src: url("/fonts/Morion_Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Paleta AJNA · Editorial Cream (dirección A del rediseño Tee Time) ── */
+:root {
+  --font-display: "Morion", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", "Helvetica Neue", system-ui, sans-serif;
+
+  --ajna-cream: #fffdf5;
+  --ajna-cream-2: #f8f4ea;
+  --ajna-ink: #1a1a1a;
+  --ajna-ink-soft: #262626;
+  --ajna-mute: #7c7c7c;
+  --ajna-line: rgba(0, 0, 0, 0.1);
+  --ajna-line-soft: rgba(0, 0, 0, 0.06);
+  --ajna-sage: #a3bfad;
+  --ajna-sage-light: #dee6da;
+  --ajna-sage-deep: #88aa92;
+  --ajna-forest: #1d3d32;
+  --ajna-clay: #d65d4a;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  --color-cream: var(--ajna-cream);
+  --color-cream-2: var(--ajna-cream-2);
+  --color-ink: var(--ajna-ink);
+  --color-ink-soft: var(--ajna-ink-soft);
+  --color-mute: var(--ajna-mute);
+  --color-line: var(--ajna-line);
+  --color-line-soft: var(--ajna-line-soft);
+  --color-sage: var(--ajna-sage);
+  --color-sage-light: var(--ajna-sage-light);
+  --color-sage-deep: var(--ajna-sage-deep);
+  --color-forest: var(--ajna-forest);
+  --color-clay: var(--ajna-clay);
+}
+
 /* GolfMatch Madrid — verde golf como color de acento */
 :root {
   --radius: 0.65rem;
@@ -98,8 +151,9 @@
     min-height: 100svh;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 }
