@@ -1,0 +1,110 @@
+/* AJNA + Tee Time tokens & resets */
+
+@font-face {
+  font-family: 'Morion';
+  src: url('fonts/Morion_Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Morion';
+  src: url('fonts/Morion_Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* AJNA core palette */
+  --ajna-black: #000;
+  --ajna-ink: #212121;
+  --ajna-ink-soft: #262626;
+  --ajna-cream: #FFFDF5;
+  --ajna-cream-2: #F8F4EA;
+  --ajna-cream-3: #EEE7D3;
+  --ajna-stone-100: #F2F2F2;
+  --ajna-stone-200: #E4E4E4;
+  --ajna-stone-300: #D8D2C0;
+  --ajna-stone-700: #7C7C7C;
+  --ajna-sage: #A3BFAD;
+  --ajna-sage-2: #C4D4C7;
+  --ajna-sage-light: #DEE6DA;
+  --ajna-sage-deep: #88AA92;
+  --ajna-moss: #607467;
+  --ajna-forest: #1D3D32;
+  --ajna-forest-2: #244C3F;
+  --ajna-forest-deep: #0F2820;
+  --ajna-clay: #D65D4A;
+  --ajna-cocoa: #361E1C;
+  --ajna-bone: #EFE9D8;
+
+  --font-display: 'Morion', 'Cormorant Garamond', serif;
+  --font-sans: 'Manrope', 'Helvetica Neue', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0F1311;
+  color: var(--ajna-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+/* AJNA eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.eyebrow::before {
+  content: "";
+  width: 5px; height: 5px;
+  background: currentColor;
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  flex-shrink: 0;
+}
+.eyebrow.no-star::before { display: none; }
+
+/* Hairline divider */
+.hairline { height: 1px; background: rgba(0,0,0,0.1); border: 0; }
+.hairline-on-dark { height: 1px; background: rgba(255,255,255,0.18); border: 0; }
+
+/* Type helpers */
+.serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+.display-tight { line-height: 0.92; }
+
+/* Reset for buttons */
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+button:focus-visible { outline: 1.5px solid currentColor; outline-offset: 2px; }
+
+/* Hide scrollbars inside phone */
+.phone-scroll::-webkit-scrollbar { display: none; }
+.phone-scroll { scrollbar-width: none; }
+
+/* Avatar base */
+.av {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-sans); font-weight: 600;
+  border-radius: 999px; flex-shrink: 0;
+}
+
+/* Dashed-ellipse ornament */
+.ornament-ellipse {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.5;
+}
